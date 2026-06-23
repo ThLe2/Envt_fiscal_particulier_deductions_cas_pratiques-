@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module — Réductions, crédits et déductions · TMK Performances</title>
+<style>
+:root{
+  --bg:#f6f1ea;--card:#fffdfa;--ink:#2b2230;--muted:#857888;
+  --prune:#5e2750;--prune-700:#4a1d3f;--prune-100:#f1e4ed;
+  --or:#bd8f37;--or-100:#f7edd5;--line:#e7dccd;
+  --shadow:0 1px 2px rgba(43,34,48,.04),0 12px 30px rgba(43,34,48,.07);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background:radial-gradient(1100px 500px at 100% -10%,#f3e9dd 0%,transparent 60%),var(--bg);padding:40px 16px 56px}
+.fiche{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.fiche-header{position:relative;background:linear-gradient(155deg,var(--prune),var(--prune-700));color:#f7eef3;padding:38px 36px 34px}
+.fiche-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--or),#e2c074 50%,var(--or))}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#e7c8a8;font-weight:700;margin-bottom:14px}
+.fiche-header h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.14;margin:0 0 8px;letter-spacing:-.01em}
+.fiche-header p{margin:0;color:#e3d0dd;font-size:15.5px;max-width:58ch}
+.body{padding:30px 36px 36px}
+.lead{margin:0 0 24px;color:#3a3140}
+.lead b{color:var(--prune-700)}
+.toc{list-style:none;margin:0 0 28px;padding:0}
+.toc li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fffdf8}
+.toc .n{font-family:var(--serif);font-weight:700;font-size:13px;color:#fff;background:var(--prune);border-radius:7px;padding:3px 9px;flex:0 0 auto}
+.toc .t{font-weight:600}
+.toc .d{color:var(--muted);font-size:13px;margin-left:auto;text-align:right}
+.cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--prune);color:#fff;font-weight:600;font-size:15px;padding:13px 22px;border-radius:11px;transition:background .15s ease}
+.cta:hover{background:var(--prune-700)}
+.cta:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.foot{border-top:1px solid var(--line);padding:18px 36px;color:var(--muted);font-size:12px}
+@media(max-width:560px){body{padding:20px 8px 40px}.fiche-header{padding:28px 22px 26px}.fiche-header h1{font-size:24px}.body{padding:24px 22px 28px}.toc .d{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<article class="fiche">
+  <header class="fiche-header">
+    <div class="eyebrow">TMK Performances · Cas pratiques</div>
+    <h1>Réductions, crédits et déductions</h1>
+    <p>Quatre cas progressifs pour distinguer les trois leviers — déduire du revenu, réduire l'impôt, obtenir un crédit remboursable — et calculer l'impôt final dans le bon ordre.</p>
+  </header>
+  <div class="body">
+    <p class="lead">
+      L'enjeu : ne pas confondre <b>déduction</b> (gain = montant × TMI), <b>réduction</b> (excédent perdu) et <b>crédit</b> (excédent remboursé). Tous les montants sont <b>indexés sur le barème</b> pour rester valables dans le temps ; corrigés détaillés et dépliables.
+    </p>
+    <ul class="toc">
+      <li><span class="n">1</span><span class="t">Couple — frais de garde</span><span class="d">Crédit remboursable (plafonné)</span></li>
+      <li><span class="n">2</span><span class="t">Hugues — PER</span><span class="d">Déduction · gain = TMI (+ décote)</span></li>
+      <li><span class="n">3</span><span class="t">Marc &amp; Sophie — don</span><span class="d">Réduction · excédent perdu</span></li>
+      <li><span class="n">4</span><span class="t">Nadia — PER + emploi à domicile</span><span class="d">Cascade déduction + crédit</span></li>
+    </ul>
+    <a class="cta" href="exercice7.html">Ouvrir les cas pratiques →</a>
+  </div>
+  <div class="foot">Module Droit et environnement fiscal du particulier — fiche pédagogique.</div>
+</article>
+</body>
+</html>

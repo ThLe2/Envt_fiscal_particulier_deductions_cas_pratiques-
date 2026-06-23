@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cas pratiques — Réductions, crédits et déductions · TMK Performances</title>
+<style>
+:root{
+  --bg:#f6f1ea;--bg-soft:#ece3d6;--card:#fffdfa;--ink:#2b2230;--muted:#857888;
+  --prune:#5e2750;--prune-700:#4a1d3f;--prune-100:#f1e4ed;
+  --or:#bd8f37;--or-100:#f7edd5;--line:#e7dccd;
+  --shadow:0 1px 2px rgba(43,34,48,.04),0 12px 30px rgba(43,34,48,.07);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px;
+  background:radial-gradient(1100px 500px at 100% -10%,#f3e9dd 0%,transparent 60%),var(--bg);padding:28px 16px 56px}
+.fiche{max-width:900px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+
+.fiche-header{position:relative;background:linear-gradient(155deg,var(--prune),var(--prune-700));color:#f7eef3;padding:34px 34px 30px}
+.fiche-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--or),#e2c074 50%,var(--or))}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#e7c8a8;font-weight:700;margin-bottom:14px}
+.fiche-title{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.fiche-subtitle{margin:0;color:#e3d0dd;font-size:15.5px;max-width:62ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);color:#f4e7ef}
+.chip.param{background:var(--or-100);color:#6a4a13;border-color:transparent}
+.chip.param .dot{width:7px;height:7px;border-radius:50%;background:var(--or)}
+.chip.param.live .dot{background:#2f8a5b}
+
+.fiche-body{padding:30px 34px 36px}
+.intro{margin:0 0 20px;color:#3a3140}
+.intro b{color:var(--prune-700)}
+
+.types{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.type{flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fffdf8}
+.type .h{font-family:var(--serif);font-size:16px;color:var(--prune-700);margin-bottom:3px}
+.type .d{font-size:13px;color:#574b56}
+.type .tag{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.type.ded .tag{background:#eef0e6;color:#5a6b2e}
+.type.red .tag{background:var(--or-100);color:#7a5713}
+.type.cre .tag{background:#e6f3ec;color:#1d6a43}
+
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 26px;font-size:13px}
+.flow .step{background:var(--prune-100);color:var(--prune-700);font-weight:600;padding:6px 11px;border-radius:8px}
+.flow .arrow{color:var(--or);font-weight:700}
+
+.params{border:1px solid var(--line);border-radius:14px;background:#fffdf8;padding:18px 18px 8px;margin:0 0 14px}
+.params h2{font-family:var(--serif);font-size:18px;margin:0 0 4px;color:var(--prune-700)}
+.params .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.params .grouplabel{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--or);font-weight:700;margin:6px 0 8px}
+.tranches{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tranche{flex:1 1 140px;min-width:130px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.tranche .rate{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--prune);font-variant-numeric:tabular-nums;line-height:1}
+.tranche .range{font-size:11.5px;color:var(--muted);margin-top:5px}
+.mini-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.mini{flex:1 1 200px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff}
+.mini .t{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--or);margin-bottom:5px}
+.mini .f{font-size:13.5px;font-variant-numeric:tabular-nums}
+.mini .f b{color:var(--prune-700)}
+.mini .lim{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+.note{border-left:3px solid var(--or);background:var(--or-100);padding:12px 16px;border-radius:0 10px 10px 0;font-size:13.5px;color:#5b4a23;margin:0 0 30px}
+.note b{color:#4a3a14}
+
+.section-label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
+
+.cas{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 16px;overflow:hidden}
+.cas-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 20px 4px}
+.cas-num{font-family:var(--serif);font-size:13px;font-weight:700;color:#fff;background:var(--prune);border-radius:7px;padding:3px 9px}
+.cas-head h3{font-family:var(--serif);font-size:21px;margin:0;color:var(--ink)}
+.cas-tag{font-size:11.5px;font-weight:600;color:var(--or);background:var(--or-100);padding:4px 9px;border-radius:999px}
+.cas-enonce{padding:8px 20px 0;color:#3a3140;font-size:15px}
+
+.answer{padding:16px 20px 2px}
+.answer .q{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 11px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{appearance:none;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--prune-700);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 15px;transition:background .15s,border-color .15s,color .15s}
+.opt:hover{border-color:var(--prune);background:var(--prune-100)}
+.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.opt.correct{background:#e6f3ec;border-color:#2f8a5b;color:#1d6a43}
+.opt.wrong{background:#fbece9;border-color:#c0563f;color:#9a3a26;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.feedback{margin:13px 0 4px;font-size:14px;font-weight:600;min-height:1.25em;display:flex;align-items:center;gap:8px}
+.feedback.ok{color:#1d6a43}.feedback.ko{color:#b14a32}
+.feedback .ico{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.feedback.ok .ico{background:#2f8a5b}.feedback.ko .ico{background:#c0563f}
+.feedback .small{font-weight:500;color:var(--muted)}
+
+.toggle{appearance:none;cursor:pointer;font-family:var(--sans);margin:16px 20px 18px;display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:9px;transition:background .15s ease}
+.toggle:hover{background:var(--prune-700)}
+.toggle:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.toggle .caret{transition:transform .2s ease;font-size:11px}
+.toggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+
+.corrige{border-top:1px dashed var(--line);padding:4px 20px 22px;background:#fffdf8}
+.corrige[hidden]{display:none}
+.corrige h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 0 12px}
+.calc{list-style:none;margin:0;padding:0}
+.calc li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #f1ece2}
+.calc li:last-child{border-bottom:0}
+.calc .k{flex:0 0 188px;color:var(--muted);font-size:13.5px}
+.calc .v{flex:1;font-size:14.5px;font-variant-numeric:tabular-nums}
+.calc .v b{color:var(--prune-700)}
+.calc .v small{color:var(--muted);font-variant-numeric:normal}
+
+.split{display:flex;gap:14px;flex-wrap:wrap}
+.split-col{flex:1 1 280px;border:1px solid var(--line);border-radius:12px;padding:4px 15px 10px;background:#fff}
+.split-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--or);margin:14px 0 4px}
+.concl{margin:16px 0 0;font-size:14px}
+
+.result{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(155deg,var(--prune),var(--prune-700));color:#fff;border-radius:12px;padding:16px 20px}
+.result .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.result .big{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.result .why{font-size:13px;opacity:.92;max-width:48ch}
+
+.insight{margin-top:16px;border-left:3px solid var(--prune);background:var(--prune-100);padding:12px 16px;border-radius:0 10px 10px 0;font-size:13.5px;color:#42283b}
+.insight b{color:var(--prune-700)}
+
+.fiche-footer{border-top:1px solid var(--line);padding:18px 34px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.fiche-footer a{color:var(--prune);font-weight:600;text-decoration:none}
+.fiche-footer a:hover{text-decoration:underline}
+
+@media(max-width:560px){
+  body{padding:16px 8px 40px}
+  .fiche-header{padding:26px 22px 24px}.fiche-title{font-size:25px}
+  .fiche-body{padding:24px 20px 28px}
+  .calc .k{flex-basis:128px}.result .big{font-size:27px}
+  .fiche-footer{padding:16px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<article class="fiche">
+  <header class="fiche-header">
+    <div class="eyebrow">TMK Performances · Cas pratiques</div>
+    <h1 class="fiche-title">Réductions, crédits et déductions</h1>
+    <p class="fiche-subtitle">Trois leviers à ne pas confondre : déduire du revenu, réduire l'impôt, ou obtenir un crédit remboursable. Mesurer leur effet réel, dans le bon ordre.</p>
+    <div class="meta-row">
+      <span class="chip">Module · Droit et environnement fiscal du particulier</span>
+      <span class="chip param" id="paramChip"><span class="dot"></span><span id="paramTxt">Paramètres…</span></span>
+    </div>
+  </header>
+
+  <div class="fiche-body">
+    <p class="intro">Trois mécanismes, trois effets différents :</p>
+    <div class="types">
+      <div class="type ded"><div class="h">Déduction du revenu</div><div class="d">S'enlève du revenu imposable. Le gain dépend de la tranche : <b>économie = montant × TMI</b>.</div><div class="tag">ex. PER, pension alimentaire</div></div>
+      <div class="type red"><div class="h">Réduction d'impôt</div><div class="d">Se retranche de l'impôt, mais seulement jusqu'à 0. <b>L'excédent est perdu</b>, ni reporté ni remboursé.</div><div class="tag">ex. dons, frais de scolarité</div></div>
+      <div class="type cre"><div class="h">Crédit d'impôt</div><div class="d">Se retranche de l'impôt et, s'il dépasse l'impôt, <b>l'excédent est remboursé</b>.</div><div class="tag">ex. frais de garde, emploi à domicile</div></div>
+    </div>
+
+    <div class="flow">
+      <span class="step">Barème</span><span class="arrow">→</span>
+      <span class="step">Quotient</span><span class="arrow">→</span>
+      <span class="step">Impôt brut</span><span class="arrow">→</span>
+      <span class="step">Décote</span><span class="arrow">→</span>
+      <span class="step">Réductions</span><span class="arrow">→</span>
+      <span class="step">Crédits</span><span class="arrow">→</span>
+      <span class="step">Impôt net</span>
+    </div>
+
+    <div class="params">
+      <h2>Paramètres en vigueur</h2>
+      <p class="sub" id="paramsSub">Barème, décote, puis avantages mobilisés dans les cas.</p>
+      <div class="tranches" id="tranchesGrid"></div>
+      <div class="grouplabel">Décote</div>
+      <div class="mini-grid" id="decGrid"></div>
+      <div class="grouplabel">Avantages mobilisés</div>
+      <div class="mini-grid" id="avGrid"></div>
+    </div>
+
+    <div class="note">
+      <b>Montants indexés.</b> Pour que les cas restent valables dans le temps, les revenus des énoncés sont indexés sur le barème (proportionnels au seuil de la 1ʳᵉ tranche). Quand tu mets le barème à jour dans la base, les énoncés <b>et</b> les corrigés se recalculent ensemble. Convention : salaire annualisé (× 12) − abattement de 10 % ; quotient familial sans plafonnement.
+    </div>
+
+    <p class="section-label">Quatre cas progressifs</p>
+    <div id="cases"></div>
+  </div>
+
+  <footer class="fiche-footer">
+    <span>TMK Performances — fiche pédagogique. Énoncés et corrigés recalculés à partir des paramètres chargés.</span>
+    <a href="index.html">← Retour au sommaire</a>
+  </footer>
+</article>
+
+<script>
+/* ================================================================== *
+ *  PARAMÈTRES FISCAUX  —  défauts = revenus 2025 / imposition 2026.
+ *  Renseigne CONFIG (mêmes url + clé anon que tes autres fiches) pour
+ *  une lecture en direct ; repli automatique sur ces valeurs sinon.
+ * ================================================================== */
+const CONFIG = { url:"", anonKey:"", table:"parametres_fiscaux" };
+
+const DEFAULTS = {
+  annee_imposition:2026, annee_revenus:2025,
+  abat_sal_taux:0.10, abat_sal_plancher:509, abat_sal_plafond:14555,
+  tranches:[{seuil:11600,taux:0},{seuil:29579,taux:0.11},{seuil:84577,taux:0.30},{seuil:181917,taux:0.41},{seuil:Infinity,taux:0.45}],
+  decote_taux:0.4525, decote_forfait_seul:897, decote_forfait_couple:1483, decote_seuil_seul:1982, decote_seuil_couple:3277,
+  credit_garde_taux:0.50,    credit_garde_plafond:3500,     /* par enfant */
+  credit_domicile_taux:0.50, credit_domicile_plafond:12000,
+  reduction_don_taux:0.66
+};
+
+let P = JSON.parse(JSON.stringify(DEFAULTS), (k,v)=> v===null? Infinity : v);
+let LIVE = false;
+
+/* ----------------------------- helpers ---------------------------- */
+const eur = n => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' €';
+const pct = t => new Intl.NumberFormat('fr-FR').format(Math.round(t*100)) + ' %';
+const pctDec = t => new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(t*100)+' %';
+const S1 = () => P.tranches[0].seuil;
+const idx = base => base/11600 * S1();                 // indexation sur le barème
+const r10 = x => Math.round(x/10)*10;
+const r100 = x => Math.round(x/100)*100;
+
+function abattement(annuel){ let a=annuel*P.abat_sal_taux; if(a<P.abat_sal_plancher)a=Math.min(P.abat_sal_plancher,annuel); if(a>P.abat_sal_plafond)a=P.abat_sal_plafond; return a; }
+const rniSal = mensuel => { const a=mensuel*12; return a-abattement(a); };
+function layered(Q){ let t=0,prev=0; for(const tr of P.tranches){ const part=Math.min(Q,tr.seuil)-prev; if(part>0)t+=part*tr.taux; prev=tr.seuil; if(Q<=tr.seuil)break; } return t; }
+const impotBrut = (rni,parts) => Math.round(layered(rni/parts)*parts);
+
+function dec(ib,couple){ const f=couple?P.decote_forfait_couple:P.decote_forfait_seul, s=couple?P.decote_seuil_couple:P.decote_seuil_seul; if(ib>=s)return 0; return Math.max(0,Math.min(Math.round(f-P.decote_taux*ib),ib)); }
+function apresDecote(rni,parts,couple){ const ib=impotBrut(rni,parts); const d=dec(ib,couple); return {ib,d,seuil:couple?P.decote_seuil_couple:P.decote_seuil_seul,forfait:couple?P.decote_forfait_couple:P.decote_forfait_seul,net:ib-d}; }
+
+/* --------------------------- rendu params ------------------------- */
+function renderParams(){
+  const grid=document.getElementById('tranchesGrid'); grid.innerHTML=''; let bas=0;
+  P.tranches.forEach((t,i)=>{ let r; if(i===0)r=`Jusqu'à ${eur(t.seuil)}`; else if(!isFinite(t.seuil))r=`Au-delà de ${eur(bas)}`; else r=`${eur(bas+1)} – ${eur(t.seuil)}`;
+    grid.insertAdjacentHTML('beforeend',`<div class="tranche"><div class="rate">${pct(t.taux)}</div><div class="range">${r}</div></div>`); bas=t.seuil; });
+  document.getElementById('decGrid').innerHTML=`
+    <div class="mini"><div class="t">Personne seule</div><div class="f"><b>${eur(P.decote_forfait_seul)}</b> − ${pctDec(P.decote_taux)} × IB</div><div class="lim">si IB &lt; ${eur(P.decote_seuil_seul)}</div></div>
+    <div class="mini"><div class="t">Couple</div><div class="f"><b>${eur(P.decote_forfait_couple)}</b> − ${pctDec(P.decote_taux)} × IB</div><div class="lim">si IB &lt; ${eur(P.decote_seuil_couple)}</div></div>`;
+  document.getElementById('avGrid').innerHTML=`
+    <div class="mini"><div class="t">Crédit · frais de garde</div><div class="f"><b>${pct(P.credit_garde_taux)}</b> des dépenses</div><div class="lim">plafond ${eur(P.credit_garde_plafond)}/enfant · remboursable</div></div>
+    <div class="mini"><div class="t">Crédit · emploi à domicile</div><div class="f"><b>${pct(P.credit_domicile_taux)}</b> des dépenses</div><div class="lim">plafond ${eur(P.credit_domicile_plafond)} · remboursable</div></div>
+    <div class="mini"><div class="t">Réduction · dons</div><div class="f"><b>${pct(P.reduction_don_taux)}</b> du don</div><div class="lim">non remboursable</div></div>`;
+  document.getElementById('paramsSub').textContent=`Barème, décote et avantages — revenus ${P.annee_revenus} / imposition ${P.annee_imposition}.`;
+  document.getElementById('paramTxt').textContent=(LIVE?'Base ':'Paramètres ')+`${P.annee_revenus} → ${P.annee_imposition}`;
+  document.getElementById('paramChip').classList.toggle('live',LIVE);
+}
+
+/* ------------------------- briques corrigé ------------------------ */
+const li=(k,v)=>`<li><span class="k">${k}</span><span class="v">${v}</span></li>`;
+function decLine(o,couple){ if(o.d===0) return `non applicable <small>(IB ${eur(o.ib)} ≥ seuil ${eur(o.seuil)})</small>`;
+  return `${eur(o.forfait)} − ${pctDec(P.decote_taux)} × ${eur(o.ib)} = <b>${eur(o.d)}</b> → après décote ${eur(o.net)}`; }
+
+/* ----------------------------- les cas ---------------------------- */
+function buildCases(){
+  const C=[];
+
+  /* CAS 1 — couple, crédit frais de garde (remboursable, plafonné) */
+  (()=>{
+    const rni=r100(idx(45000)), parts=2.5, garde=r10(idx(6000));
+    const o=apresDecote(rni,parts,true);
+    const base=Math.min(garde,P.credit_garde_plafond);
+    const credit=Math.round(P.credit_garde_taux*base);
+    const solde=o.net-credit;                 // <0 => remboursement
+    const rembourse=solde<0?-solde:0;
+    C.push({
+      num:'Cas 1', nom:'Couple — frais de garde', tag:'Crédit d\'impôt',
+      enonce:`Un couple marié dont le revenu net imposable est de ${eur(rni)} (après abattement de 10 %) a dépensé ${eur(garde)} de frais de garde pour son enfant. Le foyer compte ${frPart(parts)} fiscales. Les frais de garde ouvrent droit à un crédit d'impôt de ${pct(P.credit_garde_taux)}. Quel est le montant de leur impôt final ?`,
+      question:`Quel est l'effet du crédit ?`,
+      options:[{label:'Impôt nul + remboursement',ok:rembourse>0},{label:'Impôt réduit mais positif',ok:rembourse===0&&solde>0},{label:'Crédit plafonné à l\'impôt (pas de remboursement)',ok:false}],
+      corrige:`<ul class="calc">
+        ${li('Quotient familial',`${eur(rni)} ÷ ${frPart(parts)} = <b>${eur(rni/parts)}</b>`)}
+        ${li('Impôt brut',`barème × ${frPart(parts)} = <b>${eur(o.ib)}</b>`)}
+        ${li('Décote (couple)',decLine(o,true))}
+        ${li('Crédit frais de garde',`${pct(P.credit_garde_taux)} × ${eur(base)} = <b>${eur(credit)}</b> <small>dépenses retenues dans la limite du plafond ${eur(P.credit_garde_plafond)}/enfant — ${eur(garde)} versés, mais base limitée à ${eur(base)}</small>`)}
+        ${li('Imputation',`${eur(o.net)} − ${eur(credit)} = ${eur(solde)} <small>${solde<0?'crédit supérieur à l\'impôt → impôt nul et excédent remboursé':'crédit imputé sur l\'impôt'}</small>`)}
+        ${li('Impôt final',`<b>${eur(Math.max(0,solde))}</b>${rembourse>0?` <small>+ remboursement de ${eur(rembourse)}</small>`:''}`)}
+      </ul>`,
+      result:{label:'Impôt final',big:rembourse>0?`0 € + ${eur(rembourse)} remboursés`:eur(Math.max(0,solde)),
+        why:`Le crédit (${eur(credit)}) dépasse l'impôt après décote (${eur(o.net)}) : impôt nul et l'excédent est restitué.`},
+      insight:`<b>Deux pièges :</b> 1) le crédit ne porte pas sur les ${eur(garde)} dépensés mais sur le <b>plafond de ${eur(P.credit_garde_plafond)}</b> par enfant ; 2) c'est un <b>crédit</b>, donc l'excédent est <b>remboursé</b> (au contraire d'une réduction — voir cas 3).`
+    });
+  })();
+
+  /* CAS 2 — Hugues, déduction PER */
+  (()=>{
+    const salM=r10(idx(2750)), perM=r10(idx(190)), per=perM*12;
+    const rAv=rniSal(salM), rAp=rAv-per;
+    const a=apresDecote(rAv,1,false), b=apresDecote(rAp,1,false);
+    const eco=a.net-b.net, naif=Math.round(per*0.11);
+    C.push({
+      num:'Cas 2', nom:'Hugues — Plan Épargne Retraite', tag:'Déduction du revenu',
+      enonce:`Hugues est employé dans l'informatique de gestion. Il perçoit ${eur(salM)} nets par mois, est célibataire sans enfant, et décide de verser ${eur(perM)} par mois sur un Plan Épargne Retraite en déduisant ses cotisations. Quelles sont les conséquences de ses versements ?`,
+      question:`De combien baisse son impôt ?`,
+      options:[{label:`${eur(eco)}`,ok:true},{label:`${eur(naif)} (versement × 11 %)`,ok:false},{label:`${eur(per)} (le versement entier)`,ok:false},{label:'0 €',ok:false}],
+      corrige:`<div class="split">
+        <div class="split-col"><div class="split-h">Sans le PER</div><ul class="calc">
+          ${li('Revenu net imposable',`${eur(salM)} /mois → −10 % → <b>${eur(rAv)}</b>`)}
+          ${li('Impôt brut',`<b>${eur(a.ib)}</b> <small>${rAv>P.tranches[1].seuil?`dont une part au-dessus de ${eur(P.tranches[1].seuil)} imposée à 30 %`:''}</small>`)}
+          ${li('Décote',decLine(a,false))}
+          ${li('Impôt',`<b>${eur(a.net)}</b>`)}
+        </ul></div>
+        <div class="split-col"><div class="split-h">Avec le PER (${eur(per)}/an déduits)</div><ul class="calc">
+          ${li('Revenu net imposable',`${eur(rAv)} − ${eur(per)} = <b>${eur(rAp)}</b>`)}
+          ${li('Impôt brut',`<b>${eur(b.ib)}</b>`)}
+          ${li('Décote',decLine(b,false))}
+          ${li('Impôt',`<b>${eur(b.net)}</b>`)}
+        </ul></div>
+      </div>
+      <p class="concl">Son impôt passe de <b>${eur(a.net)}</b> à <b>${eur(b.net)}</b>, soit une économie de <b>${eur(eco)}</b> : ${eur(a.ib-b.ib)} grâce au barème et ${eur(b.d-a.d)} grâce à la décote désormais applicable.</p>`,
+      result:{label:'Économie d\'impôt',big:`${eur(eco)}/an`,
+        why:`Le versement ne se valorise pas seulement à 11 % : le haut du revenu était à 30 %, et la déduction fait repasser Hugues sous le seuil de décote.`},
+      insight:`<b>À retenir :</b> une déduction du revenu rapporte le <b>taux marginal</b> — ici plus que 11 % car le revenu chevauchait la tranche à 30 %, plus le bonus de la décote. En contrepartie : épargne bloquée jusqu'à la retraite et imposition à la sortie. Le versement (${eur(per)}) reste dans le plafond d'épargne retraite.`
+    });
+  })();
+
+  /* CAS 3 — couple, réduction don (excédent perdu) */
+  (()=>{
+    const rni=r100(idx(38000)), parts=2, don=r10(idx(1500));
+    const o=apresDecote(rni,parts,true);
+    const red=Math.round(P.reduction_don_taux*don);
+    const fin=Math.max(0,o.net-red), perdu=Math.max(0,red-o.net);
+    C.push({
+      num:'Cas 3', nom:'Marc & Sophie — don à une association', tag:'Réduction · excédent perdu',
+      enonce:`Marc et Sophie sont mariés, sans enfant, avec un revenu net imposable de ${eur(rni)}. Ils versent ${eur(don)} de dons à une association d'intérêt général, ouvrant droit à une réduction d'impôt de ${pct(P.reduction_don_taux)}. Quel est l'effet de ce don sur leur impôt ?`,
+      question:`Quel est l'effet de la réduction ?`,
+      options:[{label:'Impôt nul, l\'excédent est perdu',ok:perdu>0},{label:'Impôt nul, l\'excédent est remboursé',ok:false},{label:'Impôt réduit mais positif',ok:perdu===0&&fin>0}],
+      corrige:`<ul class="calc">
+        ${li('Parts fiscales',`<b>${frPart(parts)}</b> <small>— couple, sans enfant.</small>`)}
+        ${li('Impôt brut',`barème sur ${eur(rni/parts)} × ${frPart(parts)} = <b>${eur(o.ib)}</b>`)}
+        ${li('Décote (couple)',decLine(o,true))}
+        ${li('Réduction (dons)',`${pct(P.reduction_don_taux)} × ${eur(don)} = <b>${eur(red)}</b>`)}
+        ${li('Imputation',`${eur(o.net)} − ${eur(red)} → réduction limitée à l'impôt (${eur(o.net)}) <small>l'excédent de ${eur(perdu)} n'est pas remboursé</small>`)}
+        ${li('Impôt final',`<b>${eur(fin)}</b>`)}
+      </ul>`,
+      result:{label:'Impôt final',big:eur(fin),
+        why:`La réduction (${eur(red)}) dépasse l'impôt (${eur(o.net)}) : l'impôt tombe à 0, mais ${eur(perdu)} de réduction sont perdus.`},
+      insight:`<b>Le contraste avec le cas 1 :</b> même arithmétique, résultat opposé. Une <b>réduction</b> ne peut pas rendre l'impôt négatif : l'excédent (${eur(perdu)}) est <b>perdu</b>, alors qu'un <b>crédit</b> aurait été remboursé.`
+    });
+  })();
+
+  /* CAS 4 — Nadia : déduction PER (change de tranche) + crédit emploi à domicile */
+  (()=>{
+    const salM=r10(idx(3200)), per=r10(idx(6000)), dom=r10(idx(3000));
+    const rAv=rniSal(salM), rAp=rAv-per;
+    const a=apresDecote(rAv,1,false), b=apresDecote(rAp,1,false);
+    const ecoPer=a.net-b.net;
+    const baseDom=Math.min(dom,P.credit_domicile_plafond);
+    const credit=Math.round(P.credit_domicile_taux*baseDom);
+    const fin=Math.max(0,b.net-credit);
+    C.push({
+      num:'Cas 4', nom:'Nadia — PER puis emploi à domicile', tag:'Déduction + crédit (cascade)',
+      enonce:`Nadia est cadre, célibataire sans enfant, et perçoit ${eur(salM)} nets par mois. Elle verse ${eur(per)} par an sur un PER (déduits de son revenu) et emploie une aide à domicile pour ${eur(dom)} par an (crédit d'impôt de ${pct(P.credit_domicile_taux)}). Quel est son impôt final ?`,
+      question:`Quel est son impôt final ?`,
+      options:[{label:`${eur(fin)}`,ok:true},{label:`${eur(a.ib)} (sans rien faire)`,ok:false},{label:`${eur(b.net)} (PER seul, sans le crédit)`,ok:false}],
+      corrige:`<ul class="calc">
+        ${li('Impôt brut (sans PER)',`quotient ${eur(rAv)} → <b>${eur(a.ib)}</b> <small>une part du revenu dépasse ${eur(P.tranches[1].seuil)} : TMI à 30 %</small>`)}
+        ${li('Déduction PER',`− ${eur(per)} → revenu imposable <b>${eur(rAp)}</b>`)}
+        ${li('Impôt brut (avec PER)',`quotient ${eur(rAp)} → <b>${eur(b.ib)}</b> <small>repasse dans la tranche à 11 %</small>`)}
+        ${li('Décote',decLine(b,false))}
+        ${li('Impôt après PER',`<b>${eur(b.net)}</b> <small>économie PER : ${eur(ecoPer)} (la déduction « efface » d'abord du revenu à 30 %)</small>`)}
+        ${li('Crédit emploi à domicile',`${pct(P.credit_domicile_taux)} × ${eur(baseDom)} = <b>${eur(credit)}</b>`)}
+        ${li('Impôt final',`${eur(b.net)} − ${eur(credit)} = <b>${eur(fin)}</b>`)}
+      </ul>`,
+      result:{label:'Impôt final',big:eur(fin),
+        why:`Le PER fait changer de tranche (économie ${eur(ecoPer)}), puis le crédit emploi à domicile (${eur(credit)}) réduit l'impôt restant.`},
+      insight:`<b>La cascade complète :</b> la déduction agit d'abord sur le revenu (et vaut ici plus que 11 %, car elle efface du revenu taxé à 30 %, et déclenche la décote) ; le crédit s'impute ensuite sur l'impôt. Ordre à respecter : revenu → barème → décote → crédit.`
+    });
+  })();
+
+  return C;
+}
+
+function frPart(p){ return new Intl.NumberFormat('fr-FR').format(p).replace('.',',') + (p>1?' parts':' part'); }
+
+/* --------------------------- rendu cas ---------------------------- */
+function renderCases(){
+  const root=document.getElementById('cases'); root.innerHTML='';
+  buildCases().forEach((c,idx)=>{
+    const opts=c.options.map(o=>`<button type="button" class="opt" data-ok="${o.ok}">${o.label}</button>`).join('');
+    const id='corr'+idx;
+    root.insertAdjacentHTML('beforeend',`
+      <article class="cas">
+        <div class="cas-head"><span class="cas-num">${c.num}</span><h3>${c.nom}</h3><span class="cas-tag">${c.tag}</span></div>
+        <p class="cas-enonce">${c.enonce}</p>
+        <div class="answer">
+          <p class="q">Votre réponse — ${c.question}</p>
+          <div class="opts" role="group" aria-label="${c.question}">${opts}</div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <button class="toggle" aria-expanded="false" aria-controls="${id}"><span class="txt">Afficher le corrigé</span><span class="caret">▼</span></button>
+        <div class="corrige" id="${id}" hidden>
+          <h4>Corrigé détaillé</h4>
+          ${c.corrige}
+          <div class="result"><div><div class="label">${c.result.label}</div><div class="big">${c.result.big}</div></div><div class="why">${c.result.why}</div></div>
+          <div class="insight">${c.insight}</div>
+        </div>
+      </article>`);
+    const card=root.lastElementChild, fb=card.querySelector('.feedback');
+    card.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        if(opt.dataset.ok==='true'){ card.querySelectorAll('.opt').forEach(o=>o.disabled=true); opt.classList.add('correct');
+          fb.className='feedback ok'; fb.innerHTML=`<span class="ico">✓</span> Bonne réponse. <span class="small">Déroulez le corrigé pour le détail.</span>`; }
+        else{ opt.classList.add('wrong'); opt.disabled=true; fb.className='feedback ko';
+          fb.innerHTML=`<span class="ico">✕</span> Ce n'est pas la bonne réponse. <span class="small">Réessayez, ou ouvrez le corrigé.</span>`; }
+      });
+    });
+    const btn=card.querySelector('.toggle');
+    btn.addEventListener('click',()=>{ const panel=card.querySelector('.corrige'); const open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open)); panel.hidden=open; btn.querySelector('.txt').textContent=open?'Afficher le corrigé':'Masquer le corrigé'; });
+  });
+}
+
+/* ----------------------- lecture Supabase ------------------------- */
+async function loadParams(){
+  if(CONFIG.url && CONFIG.anonKey){
+    try{
+      const r=await fetch(`${CONFIG.url}/rest/v1/${CONFIG.table}?select=*&order=annee_imposition.desc&limit=1`,
+        {headers:{apikey:CONFIG.anonKey,Authorization:`Bearer ${CONFIG.anonKey}`}});
+      if(r.ok){ const rows=await r.json(); if(Array.isArray(rows)&&rows.length){ const d=rows[0]; const num=x=>x>1?x/100:x;
+        const map={annee_imposition:0,annee_revenus:0,abat_sal_plancher:0,abat_sal_plafond:0,decote_forfait_seul:0,decote_forfait_couple:0,decote_seuil_seul:0,decote_seuil_couple:0,credit_garde_plafond:0,credit_domicile_plafond:0};
+        for(const key in map){ if(d[key]!=null)P[key]=d[key]; }
+        for(const key of ['abat_sal_taux','decote_taux','credit_garde_taux','credit_domicile_taux','reduction_don_taux']){ if(d[key]!=null)P[key]=num(d[key]); }
+        if(Array.isArray(d.tranches)&&d.tranches.length)P.tranches=d.tranches.map(t=>({seuil:t.seuil==null?Infinity:t.seuil,taux:num(t.taux)}));
+        LIVE=true;
+      } }
+    }catch(e){/* repli silencieux */}
+  }
+  renderParams(); renderCases();
+}
+loadParams();
+</script>
+</body>
+</html>
